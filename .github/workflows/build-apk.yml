@@ -33,8 +33,14 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
           log-accepted-android-sdk-licenses: false
-
+      
       - name: Build APK
+        env:
+          JAVA_TOOL_OPTIONS: ""
+          JDK_JAVA_OPTIONS: ""
+          _JAVA_OPTIONS: ""
+          JAVA_OPTS: ""
+          GRADLE_OPTS: ""
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
